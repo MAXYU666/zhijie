@@ -44,7 +44,17 @@
 
 ## 上线是怎么做到的
 
-`main` 分支一有推送，GitHub Actions 就按 `.github/workflows/deploy.yml` 自动安装依赖、构建、发布到 GitHub Pages。你不用手动打包上传，写完 push 就行。
+页面是纯静态的，托管在 GitHub Pages。仓库里 `main` 分支放源码，`gh-pages` 分支放构建好的成品，Pages 从 `gh-pages` 取页面。
+
+改完内容，一条命令就够了：
+
+```bash
+npm run deploy
+```
+
+它会自动构建，然后把成品推到 `gh-pages`。等十几秒，刷新线上地址就是新版本。
+
+> 第一次换到自己的机器上时，需要确认这个文件夹的 `origin` 已经指向你自己的仓库：`git remote -v`。没有的话先 `git remote add origin <你的仓库地址>`。
 
 ## 目录
 
@@ -56,6 +66,8 @@ src/components/         Hero、PhaseCard、Ring、Editable
 src/lib/defaultPlan.js  初始内容（想改模板就改这里）
 src/lib/store.js        本地存储、进度统计、日期换算
 src/styles.css          全部样式（深色 + 浅色两套变量）
+scripts/deploy.mjs      一键发布到 gh-pages
+docs/preview.png        页面截图
 ```
 
 ## 说明

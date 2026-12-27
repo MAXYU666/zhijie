@@ -2,9 +2,8 @@
 node_modules/
 dist/
 
-# 本地检查用的截图与脚本
+# 本地检查用的截图
 .shots/
-scripts/
 
 # 系统杂项
 .DS_Store
