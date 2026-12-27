@@ -449,7 +449,7 @@ a {
 
 .hero {
   position: relative;
-  padding: 92px 0 84px;
+  padding: 68px 0 80px;
   text-align: center;
   overflow: hidden;
 }
@@ -515,8 +515,8 @@ a {
   margin: 0 auto;
   font-size: clamp(31px, 4.9vw, 62px);
   font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.032em;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
   color: var(--ink);
   text-wrap: balance;
 }
