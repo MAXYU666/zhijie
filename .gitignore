@@ -5,6 +5,10 @@ dist/
 # 本地检查用的截图
 .shots/
 
+# 字体切片时的下载缓存
+.fonts-cache/
+.tmp-*
+
 # 系统杂项
 .DS_Store
 Thumbs.db

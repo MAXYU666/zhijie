@@ -15,12 +15,32 @@ import {
   uid,
 } from './lib/store'
 
+const Moon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" />
+  </svg>
+)
+
+const Sun = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <circle cx="12" cy="12" r="4.2" />
+    <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
+  </svg>
+)
+
+const GUIDE = [
+  { k: '01', t: '点文字，就能改写', d: '志向、阶名、每一步和它的完成标志，都是可以直接改的字。' },
+  { k: '02', t: '勾上，就算走过了', d: '每勾一步，顶部那一格就点亮，进度细线也跟着往前走。' },
+  { k: '03', t: '导出，带走一份', d: '存成一份 JSON，换台电脑导回来，路还在原地。' },
+]
+
 export default function App() {
   const [plan, setPlan] = useState(loadPlan)
   const [theme, setTheme] = useState(loadTheme)
   const [hint, setHint] = useState('')
   const fileRef = useRef(null)
   const [headRef, headIn] = useReveal()
+  const [guideRef, guideIn] = useReveal()
   const [pactRef, pactIn] = useReveal()
 
   const stats = planStats(plan)
@@ -32,8 +52,6 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     saveTheme(theme)
   }, [theme])
-
-  /* 元素进入视口时轻轻浮上来（见 useReveal） */
 
   const flash = useCallback((text) => {
     setHint(text)
@@ -153,137 +171,234 @@ export default function App() {
   return (
     <div className="shell">
       <header className="bar">
-        <a className="brand" href="#top">
-          <span className="brand__mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="brand__name">志阶</span>
-          <span className="brand__en">ASCENT</span>
-        </a>
+        <div className="bar__inner">
+          <a className="brand" href="#top" aria-label="回到页首">
+            <span className="brand__mark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="brand__name">志阶</span>
+            <span className="brand__en">ASCENT</span>
+          </a>
 
-        <div className="bar__right">
-          <span className="bar__prog" title="已完成的步骤">
-            {String(stats.done).padStart(2, '0')}
-            <em>/ {String(stats.total).padStart(2, '0')}</em>
-          </span>
-          <button type="button" className="chip" onClick={exportJson}>
-            导出
-          </button>
-          <button type="button" className="chip" onClick={() => fileRef.current?.click()}>
-            导入
-          </button>
-          <input ref={fileRef} type="file" accept="application/json" hidden onChange={importJson} />
-          <button
-            type="button"
-            className="chip chip--icon"
-            aria-label="切换深色 / 浅色"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          >
-            {theme === 'dark' ? '◐' : '◑'}
-          </button>
+          <nav className="bar__links" aria-label="页面导航">
+            <a className="bar__link" href="#path">
+              路线
+            </a>
+            <a className="bar__link" href="#guide">
+              用法
+            </a>
+            <a className="bar__link" href="#pact">
+              规矩
+            </a>
+          </nav>
+
+          <div className="bar__actions">
+            <span className="bar__count">
+              <b>{stats.done}</b> / {stats.total}
+            </span>
+            <button type="button" className="bar__btn" onClick={exportJson}>
+              导出
+            </button>
+            <button type="button" className="bar__btn" onClick={() => fileRef.current?.click()}>
+              导入
+            </button>
+            <input ref={fileRef} type="file" accept="application/json" hidden onChange={importJson} />
+            <button
+              type="button"
+              className="bar__icon"
+              aria-label={theme === 'dark' ? '切换到浅色' : '切换到深色'}
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            >
+              {theme === 'dark' ? <Moon /> : <Sun />}
+            </button>
+          </div>
         </div>
-
         <div className="bar__line" aria-hidden="true">
           <i style={{ width: `${stats.pct}%` }} />
         </div>
       </header>
 
-      <Hero plan={plan} stats={stats} onChange={patchPlan} />
+      <Hero plan={plan} stats={stats} onChange={patchPlan} onExport={exportJson} />
 
-      <main className="road">
-        <div className={`road__head${headIn ? ' is-in' : ''}`} ref={headRef} data-reveal>
-          <div className="kicker">THE PATH</div>
-          <h2 className="road__title">
-            把它拆成 {plan.phases.length} 阶，
-            <br />
-            {stats.total} 步走完，就到了。
-          </h2>
-          <p className="road__note">
-            每一阶只解决一件事，每一步都写得出「什么算完成」。点文字就能改，勾上就是走过了
-            —— 改动只存在你自己的浏览器里。
-          </p>
-        </div>
+      <main>
+        <section className="section section--band" id="path">
+          <div className="wrap">
+            <div className={`section__head${headIn ? ' is-in' : ''}`} ref={headRef} data-reveal>
+              <span className="kicker">The Path</span>
+              <h2 className="section__title">
+                把它拆成 {plan.phases.length} 阶，{stats.total} 步走完，就到了。
+              </h2>
+              <p className="section__note">
+                每一阶只解决一件事，每一步都写得出「什么算完成」。点文字就能改，勾上就是走过了
+                —— 改动只存在你自己的浏览器里。
+              </p>
+            </div>
 
-        <div className="phases">
-          {plan.phases.map((phase, i) => (
-            <PhaseCard
-              key={phase.id}
-              phase={phase}
-              index={i}
-              onPhaseChange={(patch) => patchPhase(phase.id, patch)}
-              onStep={(action) => stepAction(phase.id, action)}
-              onAddStep={() => addStep(phase.id)}
-              onRemovePhase={() => removePhase(phase.id)}
-            />
-          ))}
-        </div>
+            <div className="phases">
+              {plan.phases.map((phase, i) => (
+                <PhaseCard
+                  key={phase.id}
+                  phase={phase}
+                  index={i}
+                  onPhaseChange={(patch) => patchPhase(phase.id, patch)}
+                  onStep={(action) => stepAction(phase.id, action)}
+                  onAddStep={() => addStep(phase.id)}
+                  onRemovePhase={() => removePhase(phase.id)}
+                />
+              ))}
+            </div>
 
-        <button type="button" className="addPhase" onClick={addPhase}>
-          <span aria-hidden="true">＋</span> 加一阶
-        </button>
-      </main>
+            <div className="path__foot">
+              <button type="button" className="addPhase" onClick={addPhase}>
+                <span aria-hidden="true">＋</span> 加一阶
+              </button>
+            </div>
+          </div>
+        </section>
 
-      <section className={`pact${pactIn ? ' is-in' : ''}`} ref={pactRef} data-reveal>
-        <div className="kicker">THE PACT</div>
-        <h2 className="pact__title">路上给自己定的规矩</h2>
-        <ul className="pact__list">
-          {plan.rules.map((rule, i) => (
-            <li key={i}>
-              <span className="pact__no">{String(i + 1).padStart(2, '0')}</span>
-              <Editable
-                value={rule}
-                multiline
-                placeholder="写一条你愿意遵守的规矩"
-                onChange={(v) =>
-                  patchPlan({ rules: plan.rules.map((r, j) => (j === i ? v : r)) })
-                }
-              />
+        <section className="section" id="guide">
+          <div className="wrap">
+            <div className={`section__head${guideIn ? ' is-in' : ''}`} ref={guideRef} data-reveal>
+              <span className="kicker kicker--dim">How it works</span>
+              <h2 className="section__title">它只做三件事</h2>
+            </div>
+            <ul className="guide">
+              {GUIDE.map((g) => (
+                <li key={g.k}>
+                  <span className="guide__k">{g.k}</span>
+                  <h3 className="guide__t">{g.t}</h3>
+                  <p className="guide__d">{g.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section section--band" id="pact">
+          <div className="wrap">
+            <div className={`section__head${pactIn ? ' is-in' : ''}`} ref={pactRef} data-reveal>
+              <span className="kicker">The Pact</span>
+              <h2 className="section__title">路上给自己定的规矩</h2>
+              <p className="section__note">写下来，是为了在动摇的那天，有一句话可以照着做。</p>
+            </div>
+
+            <ul className="pact__list">
+              {plan.rules.map((rule, i) => (
+                <li key={i}>
+                  <span className="pact__no">{String(i + 1).padStart(2, '0')}</span>
+                  <Editable
+                    value={rule}
+                    multiline
+                    placeholder="写一条你愿意遵守的规矩"
+                    onChange={(v) => patchPlan({ rules: plan.rules.map((r, j) => (j === i ? v : r)) })}
+                  />
+                  <button
+                    type="button"
+                    className="pact__del"
+                    aria-label="删掉这条规矩"
+                    onClick={() => patchPlan({ rules: plan.rules.filter((_, j) => j !== i) })}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pact__foot">
               <button
                 type="button"
-                className="pact__del"
-                aria-label="删掉这条规矩"
-                onClick={() => patchPlan({ rules: plan.rules.filter((_, j) => j !== i) })}
+                className="addPhase"
+                onClick={() => patchPlan({ rules: [...plan.rules, '再加一条规矩（点我改写）'] })}
               >
-                ×
+                <span aria-hidden="true">＋</span> 加一条
               </button>
-            </li>
-          ))}
-        </ul>
-        <button
-          type="button"
-          className="ghostBtn"
-          onClick={() => patchPlan({ rules: [...plan.rules, '再加一条规矩（点我改写）'] })}
-        >
-          <span aria-hidden="true">＋</span> 加一条
-        </button>
-      </section>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <footer className="foot">
-        <div className="foot__sign">
-          <span className="foot__owner">
-            <Editable value={plan.owner} placeholder="你的名字" onChange={(v) => patchPlan({ owner: v })} />
-          </span>
-          <span className="foot__line" aria-hidden="true" />
-          <span className="foot__date">{fmtDate(new Date().toISOString().slice(0, 10))} 定下</span>
-        </div>
-        <div className="foot__motto">
-          <Editable
-            value={plan.signature}
-            multiline
-            placeholder="留一句话给自己"
-            onChange={(signature) => patchPlan({ signature })}
-          />
-        </div>
-        <div className="foot__meta">
-          <span>
-            {left === null ? '目标日期待定' : left >= 0 ? `离目标还有 ${left} 天` : `已超期 ${Math.abs(left)} 天`}
-          </span>
-          <span className="dotSep" aria-hidden="true">·</span>
-          <button type="button" className="linkBtn" onClick={doReset}>
-            回到最初那一版
-          </button>
+        <div className="wrap">
+          <div className="foot__top">
+            <div className="foot__sign">
+              <div className="foot__owner">
+                <Editable
+                  value={plan.owner}
+                  placeholder="你的名字"
+                  onChange={(v) => patchPlan({ owner: v })}
+                />
+              </div>
+              <div className="foot__motto">
+                <Editable
+                  value={plan.signature}
+                  multiline
+                  placeholder="留一句话给自己"
+                  onChange={(signature) => patchPlan({ signature })}
+                />
+              </div>
+            </div>
+
+            <div className="foot__col">
+              <h4>这份计划</h4>
+              <ul>
+                <li>
+                  <button type="button" onClick={exportJson}>
+                    导出 JSON
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => fileRef.current?.click()}>
+                    导入 JSON
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={doReset}>
+                    回到最初那一版
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div className="foot__col">
+              <h4>关于</h4>
+              <ul>
+                <li>
+                  <a href="#path">路线</a>
+                </li>
+                <li>
+                  <a href="#pact">规矩</a>
+                </li>
+                <li>
+                  <a href="https://github.com/MAXYU666/zhijie" target="_blank" rel="noreferrer">
+                    GitHub 仓库
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="foot__bottom">
+            <span>志阶 · 把志向写进步骤</span>
+            <span className="dotSep" aria-hidden="true">
+              ·
+            </span>
+            <span>由 ZCY 编写，仅用于个人学习，不商用</span>
+            <div className="foot__meta">
+              <span>{fmtDate(plan.startedAt)} 定下</span>
+              <span className="dotSep" aria-hidden="true">
+                ·
+              </span>
+              <span>
+                {left === null
+                  ? '目标日期待定'
+                  : left >= 0
+                    ? `离目标还有 ${left} 天`
+                    : `已超期 ${Math.abs(left)} 天`}
+              </span>
+            </div>
+          </div>
         </div>
       </footer>
 

@@ -1,23 +1,20 @@
 import Editable from './Editable'
-import Ring from './Ring'
 import { daysLeft, fmtDate } from '../lib/store'
 
 const pad = (n) => String(n).padStart(2, '0')
 
-export default function Hero({ plan, stats, onChange }) {
+export default function Hero({ plan, stats, onChange, onExport }) {
   const left = daysLeft(plan.deadline)
-  const steps = plan.phases.flatMap((p) => p.steps)
-  const next = steps.find((s) => !s.done)
+  const next = plan.phases.flatMap((p) => p.steps).find((s) => !s.done)
 
   return (
     <section className="hero" id="top">
       <div className="hero__glow" aria-hidden="true" />
-      <div className="hero__grid" aria-hidden="true" />
 
       <div className="hero__inner">
         <div className="hero__eyebrow">
           <span className="hero__no">NO. {plan.id.replace(/^zhi-/, '')}</span>
-          <span className="hero__rule" />
+          <span className="hero__rule" aria-hidden="true" />
           <span>一份写进步骤的志向</span>
         </div>
 
@@ -39,17 +36,34 @@ export default function Hero({ plan, stats, onChange }) {
           />
         </p>
 
-        <div className="hero__meta">
+        <div className="hero__cta">
+          <a className="tlink" href="#path">
+            看这份路线
+          </a>
+          <button type="button" className="tlink tlink--quiet" onClick={onExport}>
+            导出这份计划
+          </button>
+        </div>
+
+        <div className="hero__stats">
           <div className="metaItem">
             <div className="metaItem__k">起于</div>
             <div className="metaItem__v">
-              <Editable value={fmtDate(plan.startedAt)} placeholder="2026.12.01" onChange={(v) => onChange({ startedAt: v.replace(/\./g, '-') })} />
+              <Editable
+                value={fmtDate(plan.startedAt)}
+                placeholder="2026.12.01"
+                onChange={(v) => onChange({ startedAt: v.replace(/\./g, '-') })}
+              />
             </div>
           </div>
           <div className="metaItem">
             <div className="metaItem__k">要在此前做到</div>
             <div className="metaItem__v">
-              <Editable value={fmtDate(plan.deadline)} placeholder="2027.06.30" onChange={(v) => onChange({ deadline: v.replace(/\./g, '-') })} />
+              <Editable
+                value={fmtDate(plan.deadline)}
+                placeholder="2027.06.30"
+                onChange={(v) => onChange({ deadline: v.replace(/\./g, '-') })}
+              />
             </div>
           </div>
           <div className="metaItem">
@@ -61,8 +75,24 @@ export default function Hero({ plan, stats, onChange }) {
           <div className="metaItem">
             <div className="metaItem__k">已走完</div>
             <div className="metaItem__v">
-              {pad(stats.done)} <span className="metaItem__of">/ {pad(stats.total)} 步</span>
+              {pad(stats.done)}
+              <span className="metaItem__of"> / {pad(stats.total)} 步</span>
             </div>
+          </div>
+        </div>
+
+        <div className="trace" aria-hidden="true">
+          <div className="trace__groups">
+            {plan.phases.map((phase) => (
+              <div className="trace__group" key={phase.id}>
+                <div className="trace__ticks">
+                  {phase.steps.map((s) => (
+                    <i key={s.id} className={s.done ? 'is-done' : undefined} />
+                  ))}
+                </div>
+                <span className="trace__label">{phase.name}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -73,16 +103,6 @@ export default function Hero({ plan, stats, onChange }) {
             <strong>{next.text}</strong>
           </div>
         )}
-      </div>
-
-      <div className="hero__side">
-        <Ring pct={stats.pct} flags={steps.map((s) => s.done)} />
-      </div>
-
-      <div className="hero__hint" aria-hidden="true">
-        <span>往下</span>
-        <i />
-        <span>是路</span>
       </div>
     </section>
   )

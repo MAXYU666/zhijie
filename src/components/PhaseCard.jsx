@@ -17,27 +17,29 @@ export default function PhaseCard({ phase, index, onPhaseChange, onStep, onAddSt
       data-reveal
     >
       <header className="phase__head">
-        <div className="phase__idx">第 {CN[index] || index + 1} 阶</div>
-        <div className="phase__title">
-          <h2>
-            <Editable
-              value={phase.name}
-              placeholder="这一阶叫什么"
-              onChange={(name) => onPhaseChange({ name })}
-            />
-          </h2>
-          <p>
-            <Editable
-              value={phase.note}
-              multiline
-              placeholder="这一段要解决什么"
-              onChange={(note) => onPhaseChange({ note })}
-            />
-          </p>
+        <div className="phase__lead">
+          <div className="phase__idx">第 {CN[index] || index + 1} 阶</div>
+          <div className="phase__title">
+            <h2>
+              <Editable
+                value={phase.name}
+                placeholder="这一阶叫什么"
+                onChange={(name) => onPhaseChange({ name })}
+              />
+            </h2>
+            <p>
+              <Editable
+                value={phase.note}
+                multiline
+                placeholder="这一段要解决什么"
+                onChange={(note) => onPhaseChange({ note })}
+              />
+            </p>
+          </div>
         </div>
         <div className="phase__meter">
           <div className="phase__count">
-            {done} / {total}
+            <b>{done}</b> / {total}
           </div>
           <div className="phase__rail" aria-hidden="true">
             <i style={{ width: `${pct}%` }} />
