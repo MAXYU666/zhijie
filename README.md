@@ -8,6 +8,8 @@
 - 技术栈：React 18 + Vite 5，纯静态，托管在 GitHub Pages
 - 数据只存在浏览器本地（localStorage），没有账号、没有服务器
 
+![志阶 · 首屏](docs/preview.png)
+
 ## 页面里能做的事
 
 | 动作 | 怎么做 |
