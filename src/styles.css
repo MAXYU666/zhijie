@@ -29,6 +29,9 @@
   --gold: #d8b46a;
   --gold-2: #f0dcaa;
   --gold-3: #a9852f;
+  --gold-line: rgba(216, 180, 106, 0.42);
+  --gold-ghost: rgba(216, 180, 106, 0.1);
+  --pill-ink: #0a0a0b;
   --line: var(--hair-soft);
   --line-2: rgba(255, 255, 255, 0.22);
   --ring-track: rgba(255, 255, 255, 0.09);
@@ -69,6 +72,9 @@
   --gold: #8a6a2c;
   --gold-2: #a9852f;
   --gold-3: #6f531f;
+  --gold-line: rgba(138, 106, 44, 0.45);
+  --gold-ghost: rgba(138, 106, 44, 0.08);
+  --pill-ink: #ffffff;
   --line: var(--hair-soft);
   --line-2: rgba(0, 0, 0, 0.22);
   --ring-track: rgba(0, 0, 0, 0.08);
@@ -211,13 +217,78 @@ a {
   color: var(--ink-2);
 }
 
+/* 苹果式胶囊入口：一实一空 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+    border-color 0.25s var(--ease), transform 0.25s var(--ease), filter 0.25s var(--ease);
+}
+
+.pill--fill {
+  background: var(--gold);
+  color: var(--pill-ink);
+}
+
+.pill--fill:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.pill--line {
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+  background: transparent;
+}
+
+.pill--line:hover {
+  background: var(--gold-ghost);
+  border-color: var(--gold);
+}
+
+/* 导航下面那道一条话的横幅，苹果首页最典型的一层 */
+.promo {
+  background: var(--bg-band);
+  border-bottom: 1px solid var(--hair-soft);
+}
+
+.promo p {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 12px var(--pad);
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+}
+
+.promo a {
+  color: var(--gold);
+  margin-left: 6px;
+  white-space: nowrap;
+  transition: opacity 0.2s var(--ease);
+}
+
+.promo a:hover {
+  opacity: 0.7;
+}
+
 /* ---------- 顶部细导航 ---------- */
 
 .bar {
   position: sticky;
   top: 0;
   z-index: 60;
-  height: 52px;
+  height: 48px;
   background: var(--nav-bg);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -378,7 +449,7 @@ a {
 
 .hero {
   position: relative;
-  padding: 104px 0 88px;
+  padding: 92px 0 84px;
   text-align: center;
   overflow: hidden;
 }
@@ -398,11 +469,16 @@ a {
 
 :root[data-theme="light"] .hero__glow {
   background: radial-gradient(
-    56% 52% at 50% 34%,
-    rgba(216, 180, 106, 0.2),
-    rgba(216, 180, 106, 0.05) 44%,
-    transparent 74%
+    54% 50% at 50% 30%,
+    rgba(216, 180, 106, 0.1),
+    rgba(216, 180, 106, 0.03) 44%,
+    transparent 72%
   );
+}
+
+/* 浅色下首屏压成苹果那种极淡的冷灰，金色只留在强调处 */
+:root[data-theme="light"] .hero {
+  background: #fbfbfd;
 }
 
 .hero__inner {
@@ -435,32 +511,32 @@ a {
 }
 
 .hero__title {
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
-  font-size: clamp(30px, 4.6vw, 56px);
+  font-size: clamp(31px, 4.9vw, 62px);
   font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.028em;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .hero__sub {
-  margin: 24px auto 0;
-  max-width: 600px;
-  font-size: 17px;
-  line-height: 1.72;
+  margin: 26px auto 0;
+  max-width: 780px;
+  font-size: clamp(16.5px, 1.4vw, 20px);
+  line-height: 1.62;
   color: var(--ink-2);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   text-wrap: pretty;
 }
 
 .hero__cta {
-  margin-top: 30px;
+  margin-top: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 34px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -1461,8 +1537,14 @@ a {
   }
 
   .hero__cta {
-    gap: 18px 26px;
-    margin-top: 26px;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .pill {
+    height: 42px;
+    padding: 0 20px;
+    font-size: 14px;
   }
 
   .hero__stats {

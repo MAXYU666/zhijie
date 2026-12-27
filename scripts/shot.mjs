@@ -65,6 +65,7 @@ async function el(page, sel, name) {
 
 // 桌面
 let page = await open(1440, 900, 'dark')
+await page.screenshot({ path: `${OUT}/d-top.png` })
 await el(page, '.hero', 'd-hero')
 await el(page, '#path', 'd-path')
 await el(page, '#guide', 'd-guide')
@@ -95,6 +96,7 @@ await page.close()
 
 // 浅色
 page = await open(1440, 900, 'light')
+await page.screenshot({ path: `${OUT}/l-top.png` })
 await el(page, '.hero', 'l-hero')
 await el(page, '#path', 'l-path')
 await el(page, '#guide', 'l-guide')
@@ -104,6 +106,7 @@ await page.close()
 
 // 移动
 page = await open(390, 844, 'dark')
+await page.screenshot({ path: `${OUT}/m-top.png` })
 await el(page, '.hero', 'm-hero')
 await el(page, '#path', 'm-path')
 await el(page, '#guide', 'm-guide')

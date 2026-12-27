@@ -220,6 +220,15 @@ export default function App() {
         </div>
       </header>
 
+      <div className="promo">
+        <p>
+          {plan.phases.length} 阶 {stats.total} 步，勾一步亮一格 —— 走到 {fmtDate(plan.deadline)}
+          <a href="#guide">
+            看怎么用 <span aria-hidden="true">›</span>
+          </a>
+        </p>
+      </div>
+
       <Hero plan={plan} stats={stats} onChange={patchPlan} onExport={exportJson} />
 
       <main>

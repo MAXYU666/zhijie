@@ -37,10 +37,10 @@ export default function Hero({ plan, stats, onChange, onExport }) {
         </p>
 
         <div className="hero__cta">
-          <a className="tlink" href="#path">
+          <a className="pill pill--fill" href="#path">
             看这份路线
           </a>
-          <button type="button" className="tlink tlink--quiet" onClick={onExport}>
+          <button type="button" className="pill pill--line" onClick={onExport}>
             导出这份计划
           </button>
         </div>
