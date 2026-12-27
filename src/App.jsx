@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Hero from './components/Hero'
 import PhaseCard from './components/PhaseCard'
 import Editable from './components/Editable'
+import StairArt from './components/StairArt'
 import { useReveal } from './lib/useReveal'
 import {
   daysLeft,
@@ -40,6 +41,7 @@ export default function App() {
   const [hint, setHint] = useState('')
   const fileRef = useRef(null)
   const [headRef, headIn] = useReveal()
+  const [artRef, artIn] = useReveal()
   const [guideRef, guideIn] = useReveal()
   const [pactRef, pactIn] = useReveal()
 
@@ -243,6 +245,10 @@ export default function App() {
                 每一阶只解决一件事，每一步都写得出「什么算完成」。点文字就能改，勾上就是走过了
                 —— 改动只存在你自己的浏览器里。
               </p>
+            </div>
+
+            <div className={`section__art${artIn ? ' is-in' : ''}`} ref={artRef} data-reveal>
+              <StairArt plan={plan} stats={stats} />
             </div>
 
             <div className="phases">

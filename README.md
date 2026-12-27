@@ -17,7 +17,10 @@
 2. **字体换成鸿蒙**：正文 400、标题与按钮 500，全部是 HarmonyOS Sans，不再用衬线。
 3. **首屏的进度环换成「步道」**：18 步分成 4 组刻度，勾一步就点亮一格，比一个大大的 0% 更说明问题。
 4. **新增「用法」分区**：点字改写 / 勾选即完成 / 导出带走，三块小卡。
-5. 交互细节对齐苹果的手感：悬停抬升 2px、`cubic-bezier(.16,1,.3,1)` 缓动、行悬停才露出删除、键盘焦点有金色描边。
+5. **路线区加了一张主视觉**：整份计划画成一条能走上去的台阶 —— 一阶一段楼梯，一步一格台阶，勾掉一格就亮一格金色，顶上那颗点是你想去的地方。纯 SVG 手算等角投影，跟着主题和进度变，不是一张图片。
+6. 交互细节对齐苹果的手感：悬停抬升 2px、`cubic-bezier(.16,1,.3,1)` 缓动、行悬停才露出删除、键盘焦点有金色描边。
+
+![路线分区的主视觉](docs/preview-path.png)
 
 ## 页面里能做的事
 
@@ -88,6 +91,7 @@ index.html                 页面外壳（标题、og 信息、图标、字体�
 src/main.jsx               应用入口
 src/App.jsx                整体结构：导航 / 首屏 / 路线 / 用法 / 规矩 / 页脚
 src/components/Hero.jsx    首屏：志向、规格条、步道刻度
+src/components/StairArt.jsx   路线区主视觉：把计划画成一条台阶
 src/components/PhaseCard.jsx  一阶：表头 + 步骤两栏账本
 src/components/Editable.jsx   点一下就能改的文字
 src/lib/defaultPlan.js     初始内容（想改模板就改这里）
@@ -97,7 +101,8 @@ src/styles.css             全部样式（深色 / 浅色两套变量）
 public/fonts/              鸿蒙字体切片与 harmony.css
 scripts/build-fonts.mjs    生成字体切片
 scripts/deploy.mjs         一键发布到 gh-pages
-docs/preview.png           页面截图
+docs/preview.png           页面截图（首屏）
+docs/preview-path.png      页面截图（路线区主视觉）
 ```
 
 ## 说明

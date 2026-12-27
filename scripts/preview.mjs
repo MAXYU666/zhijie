@@ -6,7 +6,7 @@ const browser = await puppeteer.launch({
   args: ['--hide-scrollbars', '--font-render-hinting=none'],
 })
 
-async function shot(width, height, file) {
+async function open(width, height) {
   const page = await browser.newPage()
   await page.evaluateOnNewDocument(() => {
     try {
@@ -21,11 +21,27 @@ async function shot(width, height, file) {
     await document.fonts.ready
     await new Promise((r) => setTimeout(r, 400))
   })
-  await page.screenshot({ path: file })
-  await page.close()
+  return page
 }
 
-await shot(1440, 940, 'docs/preview.png')
-await shot(390, 844, 'docs/preview-mobile.png')
+// README 用的首屏图
+let page = await open(1440, 940)
+await page.screenshot({ path: 'docs/preview.png' })
+await page.close()
+
+page = await open(390, 844)
+await page.screenshot({ path: 'docs/preview-mobile.png' })
+await page.close()
+
+// 路线分区的主视觉（先滚到位置，等入场动画放行再截）
+page = await open(1440, 1000)
+await page.evaluate(async () => {
+  const el = document.querySelector('#path')
+  window.scrollTo({ top: el.offsetTop - 24, behavior: 'instant' })
+  await new Promise((r) => setTimeout(r, 1400))
+})
+await page.screenshot({ path: 'docs/preview-path.png' })
+await page.close()
+
 console.log('ok')
 await browser.close()

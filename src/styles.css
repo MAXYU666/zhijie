@@ -32,6 +32,11 @@
   --gold-line: rgba(216, 180, 106, 0.42);
   --gold-ghost: rgba(216, 180, 106, 0.1);
   --pill-ink: #0a0a0b;
+  --stair-tread: rgba(255, 255, 255, 0.1);
+  --stair-riser: rgba(255, 255, 255, 0.055);
+  --stair-edge: rgba(255, 255, 255, 0.26);
+  --stair-glass-hi: rgba(255, 255, 255, 0.2);
+  --stair-glass-lo: rgba(255, 255, 255, 0.06);
   --line: var(--hair-soft);
   --line-2: rgba(255, 255, 255, 0.22);
   --ring-track: rgba(255, 255, 255, 0.09);
@@ -75,6 +80,11 @@
   --gold-line: rgba(138, 106, 44, 0.45);
   --gold-ghost: rgba(138, 106, 44, 0.08);
   --pill-ink: #ffffff;
+  --stair-tread: rgba(29, 29, 31, 0.06);
+  --stair-riser: rgba(29, 29, 31, 0.07);
+  --stair-edge: rgba(29, 29, 31, 0.3);
+  --stair-glass-hi: rgba(29, 29, 31, 0.17);
+  --stair-glass-lo: rgba(29, 29, 31, 0.055);
   --line: var(--hair-soft);
   --line-2: rgba(0, 0, 0, 0.22);
   --ring-track: rgba(0, 0, 0, 0.08);
@@ -720,6 +730,52 @@ a {
   font-size: 16px;
   line-height: 1.7;
   text-wrap: pretty;
+}
+
+/* ---------- 分区主视觉：一条走上去的台阶 ---------- */
+
+.section__art {
+  position: relative;
+  margin: -30px auto 44px;
+  max-width: 1000px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.section__art.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.stair {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.stair__no {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  fill: var(--gold);
+}
+
+.stair__name {
+  font-size: 12.5px;
+  fill: var(--ink-2);
+}
+
+.stair__count {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.stair__dot circle {
+  transition: cy 0.5s var(--ease-out);
 }
 
 /* ---------- 阶梯 ---------- */
